@@ -60,6 +60,7 @@ int erofs_set_ovl_xattr(struct erofs_inode *inode, enum erofs_ovl_xattr type,
 			const void *value, size_t size);
 void erofs_clear_ovl_xattr(struct erofs_inode *inode, enum erofs_ovl_xattr type);
 bool erofs_has_ovl_xattr(struct erofs_inode *inode, enum erofs_ovl_xattr type);
+int erofs_set_selabel_xattr(struct erofs_inode *inode);
 int erofs_read_xattrs_from_disk(struct erofs_inode *inode);
 
 bool erofs_xattr_prefix_matches(const char *key, unsigned int *index,
