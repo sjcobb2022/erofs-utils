@@ -1225,6 +1225,10 @@ new_inode:
 		goto out;
 
 	ret = tarerofs_apply_xattrs(inode, &eh.xattrs);
+        if(ret)
+                goto out;
+
+        ret = erofs_set_selabel_xattr(inode);
 
 out:
 	if (eh.path != path)

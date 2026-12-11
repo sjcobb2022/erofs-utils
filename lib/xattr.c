@@ -655,6 +655,24 @@ static int erofs_droid_xattr_set_caps(struct erofs_inode *inode)
 }
 #endif
 
+int erofs_set_selabel_xattr(struct erofs_inode *inode)
+{
+#ifdef HAVE_LIBSELINUX
+	struct erofs_xattritem *item;
+
+	item = erofs_get_selabel_xattr(inode->sbi, inode->i_srcpath,
+				       inode->i_mode);
+	if (IS_ERR(item))
+		return PTR_ERR(item);
+	if (!item)
+		return 0;
+	erofs_removexattr(inode, XATTR_NAME_SECURITY_SELINUX);
+	return erofs_inode_xattr_add(&inode->i_xattrs, item);
+#else
+        return 0;
+#endif
+}
+
 int erofs_scan_file_xattrs(struct erofs_inode *inode)
 {
 	int ret;
